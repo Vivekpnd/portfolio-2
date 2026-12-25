@@ -1,0 +1,25 @@
+:root {
+  color-scheme: dark;
+  --ink: #121212;
+  --paper: #fff;
+  --accent: #ff572d;
+  --line: #ffffff38;
+  --muted: #c8c8c8;
+  --surface: #282828;
+  --display: "Instrument Sans Variable", Arial, sans-serif;
+  --body: "Host Grotesk Variable", Arial, sans-serif;
+  --gutter: 2.38vw;
+  --gap: 2.98vw;
+  --header: 70px;
+  --tracking: 0.15em;
+  --headline: 14.15vw;
+  --ease: cubic-bezier(0.19, 1, 0.22, 1);
+}
+@media (max-width: 740px) {
+  :root {
+    --header: 58px;
+    --gutter: 4.2vw;
+    --gap: 42px;
+    --headline: 13.35vw;
+  }
+}

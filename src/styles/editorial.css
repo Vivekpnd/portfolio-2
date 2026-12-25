@@ -1,0 +1,535 @@
+.mark svg {
+  width: 38px;
+  height: auto;
+}
+.mark:hover svg {
+  transform: skew(-9deg) scale(0.92);
+}
+nav a {
+  gap: 10px;
+}
+nav a[aria-current] svg {
+  color: var(--accent);
+}
+nav a svg {
+  transition: transform 0.3s var(--ease);
+}
+nav a:hover svg {
+  transform: translateY(-3px);
+}
+.opener i {
+  display: grid;
+  place-items: center;
+}
+.bio > svg {
+  height: auto;
+  transform: rotate(calc(var(--angle) * 0.07 - 8deg));
+}
+.cinema .shot[data-shot] {
+  background-size: cover;
+  background-position: 50% 48%;
+  left: 23%;
+  mask-image: linear-gradient(90deg, transparent, #000 33%);
+  transform-origin: 55% 50%;
+}
+.cinema:after {
+  background:
+    linear-gradient(0deg, #000e, transparent 29%, transparent 82%, #0008),
+    linear-gradient(90deg, #070707cc 12%, #07070766 41%, transparent 65%);
+}
+.credit {
+  top: 36%;
+}
+.credit > div {
+  display: inline-block;
+  line-height: 1.75;
+  max-width: 36vw;
+}
+.credit small {
+  position: static;
+  display: inline-block;
+  margin-top: 2rem;
+  border-bottom: 1px solid;
+  padding-bottom: 7px;
+}
+.credit strong {
+  font-size: 5.7vw;
+  text-shadow: 0 2px 34px #0006;
+}
+.feature {
+  display: grid;
+  grid-template-columns: 40fr 55fr;
+  gap: 5vw;
+  align-items: center;
+  padding: 0 var(--gutter);
+  margin: 12vw 0;
+}
+.feature h2,
+.about > h2,
+.journey > h2 {
+  font: 680 clamp(45px, 5.4vw, 125px)/0.96 var(--display);
+  text-transform: uppercase;
+  letter-spacing: -0.055em;
+  margin: 2rem 0;
+  text-wrap: balance;
+}
+.feature p,
+.chapter p,
+.walk p,
+.scope p,
+.short {
+  font: 400 clamp(17px, 1.4vw, 29px)/1.5 var(--body);
+  color: #cdcdcd;
+  max-width: 57ch;
+}
+.feature p + p,
+.chapter p + p {
+  margin-top: 1.2em;
+}
+.art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.05s var(--ease);
+}
+a:hover .art img {
+  transform: scale(1.06);
+}
+.art {
+  animation: appear 0.86s var(--ease) backwards;
+}
+@supports (animation-timeline: view()) {
+  .art {
+    animation: appear linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 50%;
+  }
+}
+.biography {
+  margin-top: 6vw;
+}
+.biography .art {
+  aspect-ratio: 1.15;
+}
+.about {
+  padding: 0 var(--gutter);
+}
+.about > h2 {
+  margin-top: 10vw;
+}
+.about h4 {
+  font-weight: 500;
+  font-size: 18px;
+}
+.about h3,
+.walk h3 {
+  font: 600 clamp(27px, 3vw, 64px)/1.08 var(--display);
+  letter-spacing: -0.04em;
+  margin: 0 0 0.6em;
+}
+.filters,
+.folio,
+figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.115em;
+  font-size: 12px;
+}
+.filters {
+  margin: 2vw var(--gutter) 0;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 6px 2vw;
+}
+.filters span {
+  margin-left: auto;
+  color: #aaa;
+}
+.filters button {
+  padding: 12px 0;
+  border-bottom: 1px solid transparent;
+}
+.filters button[aria-pressed="true"],
+.filters button:hover {
+  color: var(--accent);
+  border-color: currentColor;
+}
+.gallery {
+  padding-top: 3vw;
+  row-gap: 6vw;
+}
+.project h2 {
+  display: flex;
+  justify-content: space-between;
+  font-size: clamp(22px, 2.3vw, 58px);
+  letter-spacing: -0.035em;
+  color: white;
+}
+.short {
+  margin: 8px 0 14px;
+}
+.project h2 span {
+  font-weight: 400;
+  transition: transform 0.3s;
+}
+.project:hover h2 span {
+  transform: translate(3px, -3px);
+  color: var(--accent);
+}
+.case h1 {
+  font-size: clamp(38px, 8.7vw, 185px);
+  line-height: 0.93;
+  text-wrap: balance;
+}
+.case .folio {
+  border-bottom: 1px solid var(--line);
+  padding: 22px 0;
+}
+.folio .lineLink {
+  margin: 0;
+}
+.scope {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 4vw;
+  align-items: start;
+  margin: 4vw 0;
+}
+.scope > p,
+.chapter .big {
+  font: 520 clamp(28px, 3vw, 67px)/1.1 var(--display);
+  letter-spacing: -0.04em;
+  color: white;
+  text-wrap: balance;
+}
+.scope div p {
+  margin-top: 10px;
+  font-size: clamp(16px, 1.2vw, 24px);
+}
+.product {
+  margin: 0;
+}
+.exhibit {
+  width: 100%;
+  aspect-ratio: 16/9;
+  background: center/cover;
+}
+.exhibit canvas {
+  display: block;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+  cursor: grab;
+  background: radial-gradient(ellipse at 60% 30%, #4b4b50, #1b1b1f 70%);
+  transition: opacity 0.45s;
+}
+.exhibit canvas.ready {
+  opacity: 1;
+}
+.exhibit canvas:active {
+  cursor: grabbing;
+}
+figcaption {
+  border-bottom: 1px solid var(--line);
+  padding: 16px 0;
+  color: #bbb;
+}
+figcaption button {
+  min-width: 46px;
+  min-height: 46px;
+  font-size: 20px;
+}
+.inspect {
+  font-size: 12px;
+  padding: 0 20px;
+  background: var(--paper);
+  color: #111;
+}
+.inspect:hover {
+  background: var(--accent);
+}
+.chapter,
+.walk {
+  display: grid;
+  grid-template-columns: 40fr 56fr;
+  gap: 4vw;
+}
+.chapter {
+  padding: 6vw 0;
+  border-bottom: 1px solid var(--line);
+}
+.journey {
+  padding: 4vw 0;
+  border-bottom: 1px solid var(--line);
+}
+.walk {
+  grid-template-columns: 52fr 40fr;
+  gap: 8vw;
+  align-items: start;
+}
+.walk section {
+  padding: 3vw 0;
+  border-top: 1px solid var(--line);
+}
+.walk h3 {
+  margin: 15px 0;
+}
+.screen {
+  position: sticky;
+  top: calc(var(--header) + 3vw);
+  padding: 2vw;
+  background: #212121;
+  text-align: center;
+}
+.screen img {
+  display: block;
+  max-height: 58svh;
+  width: 100%;
+  object-fit: contain;
+  margin-bottom: 22px;
+}
+.next {
+  margin: 6vw 0;
+}
+@media (max-width: 740px) {
+  .mark svg {
+    width: 30px;
+  }
+  .cinema .shot[data-shot] {
+    inset: 14% 0 33%;
+    background-size: cover;
+    background-position: center;
+    mask-image: linear-gradient(transparent, black 20%, black 73%, transparent);
+  }
+  .cinema:after {
+    background: linear-gradient(0deg, #080808 15%, transparent 55%);
+  }
+  .credit {
+    top: auto;
+    bottom: 146px;
+  }
+  .credit > div {
+    max-width: 100%;
+    padding-bottom: 8px;
+  }
+  .credit strong {
+    font-size: 10.2vw;
+    margin-top: 12px;
+    max-width: 100%;
+  }
+  .credit small {
+    margin-top: 14px;
+    font-size: 10px;
+  }
+  .feature,
+  .chapter,
+  .walk {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .feature,
+  .about > h2 {
+    margin-top: 80px;
+  }
+  .biography {
+    margin-top: 40px;
+  }
+  .feature h2 {
+    font-size: 11vw;
+  }
+  .filters {
+    gap: 0 16px;
+    margin: 18px var(--gutter);
+    font-size: 10px;
+  }
+  .filters span {
+    display: none;
+  }
+  .gallery {
+    row-gap: 48px;
+  }
+  .case h1 {
+    font-size: 10.2vw;
+  }
+  .folio,
+  figcaption {
+    font-size: 10px;
+  }
+  .scope {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 15px;
+    margin: 32px 0;
+  }
+  .scope > p {
+    grid-column: 1/-1;
+  }
+  .scope div p {
+    font-size: 14px;
+  }
+  .exhibit {
+    aspect-ratio: 1.28;
+    background-size: cover;
+  }
+  .exhibit:has(canvas) {
+    aspect-ratio: 1.15;
+  }
+  figcaption {
+    flex-wrap: wrap;
+  }
+  .chapter,
+  .journey {
+    padding: 44px 0;
+  }
+  .screen {
+    position: static;
+    padding: 20px;
+  }
+  .walk section {
+    padding: 24px 0;
+  }
+  .next {
+    font-size: 7vw;
+  }
+}
+@media (max-height: 620px) and (max-width: 740px) {
+  .cinema {
+    height: 640px;
+  }
+}
+/* Leave the left third of the stage clear for the project title. */
+.cinema .shot[data-shot] {
+  top: 48%;
+  bottom: auto;
+  left: 31%;
+  width: 78vw;
+  height: auto;
+  aspect-ratio: 16/9;
+  translate: 0 -50%;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 20%),
+    linear-gradient(transparent, #000 10%, #000 90%, transparent);
+  mask-composite: intersect;
+  animation-name: studioPan, expose;
+}
+.cinema .shot[data-shot]:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #080808 0%, transparent 28%);
+}
+@keyframes studioPan {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.07);
+  }
+}
+.cinema .credit strong {
+  font-size: 5vw;
+  max-width: 39vw;
+}
+.cinema .credit > div {
+  font-size: clamp(11px, 0.89vw, 17px);
+}
+.cinema .underlay {
+  position: absolute;
+  inset: -5%;
+  background: center/cover;
+  filter: blur(32px) brightness(0.48);
+  opacity: 0.8;
+}
+.cinema:after {
+  background:
+    linear-gradient(0deg, #050505df, transparent 30%, transparent 77%, #0007),
+    linear-gradient(90deg, #080808 1%, #080808d9 28%, transparent 58%);
+}
+nav.open {
+  max-height: calc(100dvh - var(--header));
+  overflow: auto;
+}
+.play i:after {
+  content: "↗";
+  border: 0;
+  font-size: 24px;
+  margin: 0;
+}
+body:has(canvas:hover) .cursor {
+  display: none;
+}
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body a[data-preview] {
+    cursor: none;
+  }
+}
+@media (max-width: 740px) {
+  .cinema .shot[data-shot] {
+    top: 35%;
+    left: 50%;
+    width: min(134vw, 78svh);
+    min-width: 100vw;
+    translate: -50% -50%;
+    mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
+  }
+  .cinema .shot[data-shot]:before {
+    display: none;
+  }
+  .cinema:after {
+    background: linear-gradient(
+      0deg,
+      #080808 18%,
+      transparent 54%,
+      transparent 80%,
+      #0005
+    );
+  }
+  .cinema .credit strong {
+    max-width: 100%;
+    font-size: 10vw;
+  }
+  .cinema .credit > div {
+    font-size: 10px;
+  }
+  .cinema .credit {
+    bottom: max(146px, 17svh);
+  }
+  .exhibit {
+    aspect-ratio: 1.4;
+  }
+}
+@media (min-width: 741px) and (max-aspect-ratio: 1/1) {
+  .cinema .shot[data-shot] {
+    width: 112vw;
+    left: -6%;
+    top: 36%;
+  }
+  .cinema:after {
+    background: linear-gradient(0deg, #080808 18%, transparent 59%);
+  }
+  .cinema .credit {
+    top: auto;
+    bottom: 165px;
+  }
+  .cinema .credit strong {
+    font-size: 7vw;
+    max-width: 90vw;
+  }
+  .cinema .credit > div {
+    max-width: 90vw;
+  }
+}
+@media (max-height: 750px) and (min-width: 741px) {
+  .cinema .shot[data-shot] {
+    width: min(78vw, 133svh);
+    left: auto;
+    right: -6%;
+  }
+  .cinema .credit {
+    top: 32%;
+  }
+}
